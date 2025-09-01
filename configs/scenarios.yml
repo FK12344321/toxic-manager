@@ -1,0 +1,144 @@
+scenarios:
+  - name: cpu_load20
+    playbook: cpu_load20.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&theme=light&panelId=3&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 60
+      offset_left: 30
+  
+  - name: cpu_load50
+    playbook: cpu_load50.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&theme=light&panelId=3&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 60
+      offset_left: 30
+
+  - name: cpu_load100
+    playbook: cpu_load100.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&theme=light&panelId=3&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 60
+      offset_left: 30
+  
+  - name: ram_load20
+    playbook: ram_load20.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&theme=light&panelId=328&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+
+  - name: ram_load50
+    playbook: ram_load50.yml
+    timeout: 60
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&theme=light&panelId=328&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+
+  - name: ram_load100
+    playbook: ram_load100.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&theme=light&panelId=328&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+
+  - name: db_conn_exh
+    script: conn_exh.py
+    timeout: 600
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/000000039/postgresql-database?orgId=1&refresh=10s&from={from}&to={to}&theme=light&panelId=1&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 60
+      offset_left: 30
+
+  - name: tcp_socket
+    script: tcp_socket.py
+    timeout: 60
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&from={from}&to={to}&refresh=1m&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&editIndex=2&theme=light&panelId=74&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 60
+      offset_left: 30
+
+  - name: io_load10
+    playbook: io_load10.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&theme=light&panelId=127&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+
+  - name: io_load15
+    playbook: io_load15.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&theme=light&panelId=127&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+
+  - name: io_load20
+    playbook: io_load20.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&theme=light&panelId=127&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+
+  - name: disk_exh
+    playbook: disk_exh.yml
+    timeout: 30
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&var-datasource=default&var-job=pretix-host&var-node=10.90.137.229%3A9100&var-diskdevices=%5Ba-z%5D%2B%7Cnvme%5B0-9%5D%2Bn%5B0-9%5D%2B%7Cmmcblk%5B0-9%5D%2B&theme=light&panelId=43&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+  
+  - name: inject_proxy50
+    playbook: inject_proxy50.yml
+    timeout: 120
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&theme=light&panelId=325&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+  
+  - name: inject_proxy100
+    playbook: inject_proxy100.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&theme=light&panelId=325&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+  
+  - name: inject_proxy200
+    playbook: inject_proxy200.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&theme=light&panelId=325&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+
+  - name: db_trans_exh
+    script: trans_exh.py
+    timeout: 150
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/000000039/postgresql-database?orgId=1&refresh=10s&from={from}&to={to}&theme=light&panelId=60&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+
+  - name: http_req
+    script: http_req.py
+    timeout: 180
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&theme=light&panelId=325&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30
+
+  - name: cgroup_limit
+    playbook: cgroup_limit.yml
+    timeout: 300
+    grafana:
+      base_url: http://10.90.138.49:3000/render/d-solo/rYdddlPWk/node-exporter-full?orgId=1&refresh=1m&from={from}&to={to}&theme=light&panelId=327&width=1000&height=500&scale=1&tz=Europe%2FMoscow
+      offset_right: 90
+      offset_left: 30

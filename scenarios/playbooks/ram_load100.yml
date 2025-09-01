@@ -1,0 +1,20 @@
+---
+- name: ram_load
+  hosts: all
+  become: true
+  remote_user: root
+  vars:
+    ansible_user: xxxxxxxxxxx
+    ansible_password: xxxxxxxxxxx
+  tasks:
+    - name: Set memory size
+      shell: awk '/MemFree/{printf "%d\n", $2 * 0.99;}' < /proc/meminfo
+      register: mem_size
+
+    - name: Debug mem_size
+      debug:
+        msg: "{{ mem_size.stdout_lines[0] }}"
+
+    - name: Start stress-ng ram load
+      command: |
+        stress-ng --vm-bytes {{ mem_size.stdout_lines[0] }} --vm-keep -m 2 --timeout {{ timeout }}s

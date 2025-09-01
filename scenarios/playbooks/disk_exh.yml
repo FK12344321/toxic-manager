@@ -1,0 +1,18 @@
+---
+- name: disk_exh
+  hosts: all
+  become: true
+  remote_user: root
+  vars:
+    ansible_user: xxxxxxxxxxx
+    ansible_password: xxxxxxxxxxx
+  tasks:
+    - name: Create huge file with dd
+      command: dd if=/dev/zero of=/tmp/file bs=100MB count=400
+
+    - name: Wait for timeout 
+      wait_for: 
+        timeout: "{{ timeout }}"
+    
+    - name: Delete large file
+      command: rm /tmp/file

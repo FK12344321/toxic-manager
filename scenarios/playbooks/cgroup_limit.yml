@@ -1,0 +1,18 @@
+---
+- name: cgroup_limit
+  hosts: all
+  remote_user: root
+  become: true
+  vars:
+    ansible_user: xxxxxxxxxxx
+    ansible_password: xxxxxxxxxxx
+  tasks:
+    - name: Limit cgroup resources
+      command: sudo docker container update --cpus=".5" database 
+
+    - name: Wait for timeout 
+      wait_for: 
+        timeout: "{{ timeout }}"
+
+    - name: Disable cgroup limit 
+      command: sudo docker container update --cpus=0 database

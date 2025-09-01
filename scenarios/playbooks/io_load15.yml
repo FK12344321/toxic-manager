@@ -1,0 +1,10 @@
+---
+- name: io_load
+  hosts: all
+  remote_user: root
+  vars:
+    ansible_user: xxxxxxxxxxx
+    ansible_password: xxxxxxxxxxx
+  tasks:
+    - name: Start stress-ng io load
+      command: stress-ng --iomix 15 --timeout {{ timeout }}s

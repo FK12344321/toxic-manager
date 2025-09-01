@@ -1,0 +1,22 @@
+---
+- name: inject_proxy1000
+  hosts: all
+  become: true
+  remote_user: root
+  vars:
+    ansible_user: xxxxxxxxxxx
+    ansible_password: xxxxxxxxxxx
+  tasks:
+    - name: Inject toxic to pretix_app x postgres proxy
+      command: sudo docker exec -it toxiproxy /toxiproxy-cli toxic add -t latency -a latency=200 -n latency_downstream db-proxy
+# /toxiproxy-cli toxic add -t latency -a latency=1000  -u  db-proxy
+# psql -U pretix -h 172.19.0.1 pretix
+    - name: Add redirect tp proxy for pretix app
+      command: sudo docker exec pretix_app echo "database toxiproxy" >> /etc/hosts
+
+    - name: Wait for timeout 
+      wait_for: 
+        timeout: "{{ timeout }}"
+    
+    - name: Remove toxic
+      command: sudo docker exec -it toxiproxy /toxiproxy-cli toxic remove --toxicName latency_downstream  db-proxy

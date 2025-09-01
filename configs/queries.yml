@@ -1,0 +1,14 @@
+queries:
+  - name: raw_all
+    step: 60s
+    query: '{job=~"pretix.*"}'
+    from: 1737270000
+    to: 1737290000
+
+  
+  - name: pretix_success
+    description: Number of successfully executed requests to pretix
+    step: 60s
+    query: sum(rate(pretix_view_duration_seconds_count{status_code!~"5.."}[1m]))
+    from: 1736285340
+    to: 1736328672
